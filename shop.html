@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>饒河夜市｜美食與伴手禮選購</title>
+  <meta name="description" content="饒河街觀光夜市精選美食與伴手禮線上點餐／選購清單，支援分類篩選、優惠券折扣與即時購物車試算。" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-F3w7mX95PdgyTmZZMECAngseQB83DfGTowi0iMjiWaeVhAn4FJkqJByhZMI3AhiU" crossorigin="anonymous" />
+  <style>
+    body {
+      background-color: #f8f9fa;
+    }
+    .hero-shop {
+      background: linear-gradient(135deg, #1d1f2b 0%, #3b233a 100%);
+      color: #fff;
+      border-radius: 0.75rem;
+    }
+    .product-card {
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 0.75rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.08);
+    }
+    .product-img {
+      height: 200px;
+      width: 100%;
+      object-fit: cover;
+      border-radius: 0.75rem 0.75rem 0 0;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light bg-info shadow-sm sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="index.html">
+        <img src="banner.jpg" alt="饒河夜市標誌" width="36" height="36" class="rounded-circle object-fit-cover" />
+        <span>饒河夜市</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#shopNav" aria-controls="shopNav" aria-expanded="false" aria-label="切換選單">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="shopNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">夜市導覽</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active fw-semibold" aria-current="page" href="shop.html">商品選購</a>
+          </li>
+        </ul>
+        <button class="btn btn-dark position-relative" type="button" data-bs-toggle="offcanvas" data-bs-target="#cartDrawer" aria-controls="cartDrawer">
+          購物車
+          <span id="cartBadge" class="badge rounded-pill bg-warning text-dark ms-1">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container my-4">
+    <section class="hero-shop p-4 p-md-5 mb-4">
+      <div class="row align-items-center g-3">
+        <div class="col-lg-8">
+          <span class="badge bg-warning text-dark mb-2">饒河街觀光夜市・精選攤位組合</span>
+          <h1 class="h2 fw-bold mb-2">夜市美食與伴手禮清單</h1>
+          <p class="mb-0 text-light opacity-75">
+            挑選想吃的招牌小吃或伴手禮份數，支援折扣碼（<code>RAOHE10</code>、<code>NIGHT50</code>）與購物車自動保存。
+          </p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+          <button class="btn btn-warning fw-semibold" type="button" data-bs-toggle="offcanvas" data-bs-target="#cartDrawer">
+            查看購物車（<span id="heroCartTotal">NT$ 0</span>）
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="d-flex flex-wrap gap-2 mb-4" id="categoryFilter" role="group" aria-label="商品分類">
+      <button type="button" class="btn btn-dark btn-sm active" data-category="all">全部商品</button>
+      <button type="button" class="btn btn-outline-dark btn-sm" data-category="savory">鹹食小吃</button>
+      <button type="button" class="btn btn-outline-dark btn-sm" data-category="sweet">冰品甜湯</button>
+    </div>
+
+    <section class="row g-4" id="productGrid"></section>
+  </main>
+
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="cartDrawer" aria-labelledby="cartDrawerLabel">
+    <div class="offcanvas-header border-bottom">
+      <h2 class="offcanvas-title h5 fw-bold mb-0" id="cartDrawerLabel">我的點餐購物車</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="關閉"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column justify-content-between">
+      <div id="cartItemsContainer" class="overflow-auto pe-1 flex-grow-1">
+        <p class="text-muted text-center my-5">購物車目前是空的，快挑幾樣夜市美食吧！</p>
+      </div>
+
+      <div class="border-top pt-3 mt-3">
+        <div class="mb-3">
+          <label for="couponInput" class="form-label small fw-semibold mb-1">優惠券代碼</label>
+          <div class="input-group input-group-sm">
+            <input id="couponInput" type="text" class="form-control" placeholder="輸入 RAOHE10 或 NIGHT50" />
+            <button id="applyCouponBtn" class="btn btn-outline-dark" type="button">套用</button>
+            <button id="removeCouponBtn" class="btn btn-outline-danger d-none" type="button">取消</button>
+          </div>
+          <div id="couponMsg" class="form-text small"></div>
+        </div>
+
+        <div class="mb-3">
+          <label for="pickupNote" class="form-label small fw-semibold mb-1">外帶自取備註</label>
+          <textarea id="pickupNote" class="form-control form-control-sm" rows="2" placeholder="例：不加香菜、胡椒餅小辣、19:30 自取"></textarea>
+        </div>
+
+        <div class="small mb-2">
+          <div class="d-flex justify-content-between text-muted">
+            <span>小計</span>
+            <span id="cartSubtotalPrice">NT$ 0</span>
+          </div>
+          <div id="discountRow" class="d-flex justify-content-between text-success d-none">
+            <span>優惠折抵 (<span id="appliedCouponCode"></span>)</span>
+            <span id="cartDiscountAmount">-NT$ 0</span>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <span class="fw-semibold">合計金額</span>
+          <span id="cartTotalPrice" class="fs-5 fw-bold text-danger">NT$ 0</span>
+        </div>
+
+        <div class="d-grid gap-2">
+          <button id="checkoutBtn" type="button" class="btn btn-danger fw-semibold" disabled>確認送出清單</button>
+          <button id="clearCartBtn" type="button" class="btn btn-outline-secondary btn-sm" disabled>清空購物車</button>
+        </div>
+        <div id="checkoutAlert" class="alert alert-success mt-3 mb-0 small d-none" role="alert"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="container mt-5 py-4 text-center text-muted border-top">
+    <p class="mb-0">© 2026 A115510331 鍾佑陞・饒河夜市導覽練習頁</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-/bQdsTh/da6pkI1MST/rWKFNjaCP5gBSY4sEBT38Q/9RBh9AH40zEOg7Hlq2THRZ" crossorigin="anonymous"></script>
+  <script>
+    const STORAGE_KEY = 'raohe_shop_state_v1';
+
+    const products = [
+      {
+        id: 'pepper-bun',
+        name: '福州世祖胡椒餅（2入組）',
+        category: 'savory',
+        tag: '入口排隊名店',
+        price: 120,
+        origPrice: 130,
+        image: '%E8%83%A1%E6%A4%92%E9%A4%85.png',
+        desc: '碳爐現烤酥脆餅皮，青蔥與豬肉餡香氣濃郁、肉汁豐富。'
+      },
+      {
+        id: 'oil-rice',
+        name: '東發號 傳統油飯（盒裝）',
+        category: 'savory',
+        tag: '百年古早味',
+        price: 90,
+        origPrice: 100,
+        image: '%E6%B2%B9%E9%A3%AF.jpg',
+        desc: '麻油清香搭配粒粒分明的糯米口感，單吃就很有味道。'
+      },
+      {
+        id: 'squid',
+        name: '加賀魷魚大王 沙茶燙魷魚',
+        category: 'savory',
+        tag: '在地老字號',
+        price: 150,
+        origPrice: null,
+        image: 'picteres/%E9%AD%B7%E9%AD%9A.jpg',
+        desc: '川燙爽脆魷魚拌入濃郁特製沙茶醬，逛街必吃鹹香小食。'
+      },
+      {
+        id: 'stinky-tofu',
+        name: '下港名彭 脆皮臭豆腐',
+        category: 'savory',
+        tag: '外酥內嫩',
+        price: 80,
+        origPrice: null,
+        image: '%E8%87%AD%E8%B1%86%E8%85%90.jpg',
+        desc: '金黃酥脆外皮灌入蒜泥醬油膏，搭配酸甜台式泡菜超解膩。'
+      },
+      {
+        id: 'tangyuan-ice',
+        name: '御品元 桂花冰火湯圓',
+        category: 'sweet',
+        tag: '冰火交融',
+        price: 95,
+        origPrice: 105,
+        image: '%E5%86%B0.jpg',
+        desc: '熱騰騰手工湯圓鋪在細緻剉冰上，淋上桂花蜜與酒釀清香。'
+      }
+    ];
+
+    const coupons = {
+      RAOHE10: {
+        label: '全單 9 折',
+        calc: (subtotal) => Math.round(subtotal * 0.1)
+      },
+      NIGHT50: {
+        label: '滿 NT$ 200 現折 NT$ 50',
+        minSpend: 200,
+        calc: (subtotal) => (subtotal >= 200 ? 50 : 0)
+      }
+    };
+
+    const cart = new Map();
+    let appliedCoupon = null;
+    let currentCategory = 'all';
+
+    const productGrid = document.getElementById('productGrid');
+    const cartItemsContainer = document.getElementById('cartItemsContainer');
+    const cartBadge = document.getElementById('cartBadge');
+    const heroCartTotal = document.getElementById('heroCartTotal');
+    const cartSubtotalPrice = document.getElementById('cartSubtotalPrice');
+    const discountRow = document.getElementById('discountRow');
+    const appliedCouponCode = document.getElementById('appliedCouponCode');
+    const cartDiscountAmount = document.getElementById('cartDiscountAmount');
+    const cartTotalPrice = document.getElementById('cartTotalPrice');
+    const couponInput = document.getElementById('couponInput');
+    const applyCouponBtn = document.getElementById('applyCouponBtn');
+    const removeCouponBtn = document.getElementById('removeCouponBtn');
+    const couponMsg = document.getElementById('couponMsg');
+    const pickupNote = document.getElementById('pickupNote');
+    const checkoutBtn = document.getElementById('checkoutBtn');
+    const clearCartBtn = document.getElementById('clearCartBtn');
+    const checkoutAlert = document.getElementById('checkoutAlert');
+
+    function formatPrice(num) {
+      return `NT$ ${num.toLocaleString('zh-Hant-TW')}`;
+    }
+
+    function saveState() {
+      const state = {
+        items: Array.from(cart.entries()),
+        coupon: appliedCoupon,
+        note: pickupNote.value
+      };
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const state = JSON.parse(raw);
+
+        if (Array.isArray(state.items)) {
+          state.items.forEach(([id, qty]) => {
+            if (products.some((p) => p.id === id) && Number.isInteger(qty) && qty > 0) {
+              cart.set(id, qty);
+            }
+          });
+        }
+        if (state.coupon && coupons[state.coupon]) {
+          appliedCoupon = state.coupon;
+          couponInput.value = state.coupon;
+        }
+        if (typeof state.note === 'string') {
+          pickupNote.value = state.note;
+        }
+      } catch (e) {}
+    }
+
+    function calculateTotals() {
+      let totalCount = 0;
+      let subtotal = 0;
+
+      cart.forEach((qty, id) => {
+        const product = products.find((p) => p.id === id);
+        if (!product) return;
+        totalCount += qty;
+        subtotal += product.price * qty;
+      });
+
+      let discount = 0;
+      if (appliedCoupon && coupons[appliedCoupon] && subtotal > 0) {
+        discount = coupons[appliedCoupon].calc(subtotal);
+      }
+
+      const finalTotal = Math.max(0, subtotal - discount);
+      return { totalCount, subtotal, discount, finalTotal };
+    }
+
+    function renderProducts() {
+      const list = currentCategory === 'all'
+        ? products
+        : products.filter((p) => p.category === currentCategory);
+
+      productGrid.innerHTML = list.map((item) => `
+        <div class="col-sm-6 col-lg-4">
+          <article class="card product-card h-100 bg-white">
+            <img src="${item.image}" alt="${item.name}" class="product-img" />
+            <div class="card-body d-flex flex-column">
+              <div class="mb-2">
+                <span class="badge ${item.category === 'sweet' ? 'bg-info text-dark' : 'bg-warning text-dark'}">${item.tag}</span>
+              </div>
+              <h2 class="h5 fw-bold card-title">${item.name}</h2>
+              <p class="card-text text-muted small flex-grow-1">${item.desc}</p>
+              <div class="mt-3 pt-2 border-top d-flex align-items-center justify-content-between">
+                <div>
+                  ${item.origPrice ? `<small class="text-muted text-decoration-line-through me-1">${formatPrice(item.origPrice)}</small>` : ''}
+                  <span class="fs-5 fw-bold text-danger">${formatPrice(item.price)}</span>
+                </div>
+                <button type="button" class="btn btn-danger btn-sm px-3" onclick="addToCart('${item.id}')">
+                  加入購物車
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      `).join('');
+    }
+
+    window.addToCart = function(productId) {
+      if (!products.some((p) => p.id === productId)) return;
+      checkoutAlert.classList.add('d-none');
+      cart.set(productId, (cart.get(productId) || 0) + 1);
+      saveState();
+      renderCart();
+    };
+
+    window.changeQty = function(productId, delta) {
+      if (!cart.has(productId)) return;
+      const next = cart.get(productId) + delta;
+      if (next <= 0) {
+        cart.delete(productId);
+      } else {
+        cart.set(productId, next);
+      }
+      saveState();
+      renderCart();
+    };
+
+    window.removeItem = function(productId) {
+      cart.delete(productId);
+      saveState();
+      renderCart();
+    };
+
+    function updateCouponFeedback(subtotal) {
+      if (!appliedCoupon) {
+        couponMsg.textContent = '';
+        couponMsg.className = 'form-text small';
+        removeCouponBtn.classList.add('d-none');
+        return;
+      }
+
+      removeCouponBtn.classList.remove('d-none');
+      const rule = coupons[appliedCoupon];
+      if (rule.minSpend && subtotal < rule.minSpend) {
+        couponMsg.textContent = `已套用 ${appliedCoupon}，但需滿 ${formatPrice(rule.minSpend)} 才可折抵。`;
+        couponMsg.className = 'form-text small text-warning';
+      } else {
+        couponMsg.textContent = `已套用 ${appliedCoupon}（${rule.label}）。`;
+        couponMsg.className = 'form-text small text-success';
+      }
+    }
+
+    function renderCart() {
+      const { totalCount, subtotal, discount, finalTotal } = calculateTotals();
+
+      cartBadge.textContent = totalCount;
+      heroCartTotal.textContent = formatPrice(finalTotal);
+      cartSubtotalPrice.textContent = formatPrice(subtotal);
+      cartTotalPrice.textContent = formatPrice(finalTotal);
+
+      if (discount > 0 && appliedCoupon) {
+        appliedCouponCode.textContent = appliedCoupon;
+        cartDiscountAmount.textContent = `-${formatPrice(discount)}`;
+        discountRow.classList.remove('d-none');
+      } else {
+        discountRow.classList.add('d-none');
+      }
+
+      updateCouponFeedback(subtotal);
+      checkoutBtn.disabled = totalCount === 0;
+      clearCartBtn.disabled = totalCount === 0;
+
+      if (cart.size === 0) {
+        cartItemsContainer.innerHTML = '<p class="text-muted text-center my-5">購物車目前是空的，快挑幾樣夜市美食吧！</p>';
+        return;
+      }
+
+      cartItemsContainer.innerHTML = Array.from(cart.entries()).map(([id, qty]) => {
+        const product = products.find((p) => p.id === id);
+        if (!product) return '';
+        return `
+          <div class="d-flex align-items-center justify-content-between gap-2 py-2 border-bottom">
+            <div class="me-auto">
+              <div class="fw-semibold small">${product.name}</div>
+              <div class="text-muted small">${formatPrice(product.price)} × ${qty} = <strong class="text-dark">${formatPrice(product.price * qty)}</strong></div>
+            </div>
+            <div class="btn-group btn-group-sm" role="group" aria-label="調整數量">
+              <button type="button" class="btn btn-outline-secondary" onclick="changeQty('${id}', -1)">-</button>
+              <button type="button" class="btn btn-outline-secondary disabled text-dark fw-semibold">${qty}</button>
+              <button type="button" class="btn btn-outline-secondary" onclick="changeQty('${id}', 1)">+</button>
+            </div>
+            <button type="button" class="btn btn-link text-danger p-1 small text-decoration-none" onclick="removeItem('${id}')">移除</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.querySelectorAll('#categoryFilter button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#categoryFilter button').forEach((b) => {
+          b.classList.remove('btn-dark', 'active');
+          b.classList.add('btn-outline-dark');
+        });
+        btn.classList.remove('btn-outline-dark');
+        btn.classList.add('btn-dark', 'active');
+        currentCategory = btn.dataset.category;
+        renderProducts();
+      });
+    });
+
+    applyCouponBtn.addEventListener('click', () => {
+      const code = couponInput.value.trim().toUpperCase();
+      if (!code) {
+        couponMsg.textContent = '請先輸入折扣碼。';
+        couponMsg.className = 'form-text small text-danger';
+        return;
+      }
+      if (!coupons[code]) {
+        appliedCoupon = null;
+        couponMsg.textContent = `無效的折扣碼「${code}」，可試試 RAOHE10 或 NIGHT50。`;
+        couponMsg.className = 'form-text small text-danger';
+        removeCouponBtn.classList.add('d-none');
+        saveState();
+        renderCart();
+        return;
+      }
+      appliedCoupon = code;
+      couponInput.value = code;
+      saveState();
+      renderCart();
+    });
+
+    removeCouponBtn.addEventListener('click', () => {
+      appliedCoupon = null;
+      couponInput.value = '';
+      saveState();
+      renderCart();
+    });
+
+    pickupNote.addEventListener('input', saveState);
+
+    clearCartBtn.addEventListener('click', () => {
+      cart.clear();
+      appliedCoupon = null;
+      couponInput.value = '';
+      pickupNote.value = '';
+      checkoutAlert.classList.add('d-none');
+      saveState();
+      renderCart();
+    });
+
+    checkoutBtn.addEventListener('click', () => {
+      const { totalCount, subtotal, discount, finalTotal } = calculateTotals();
+      const noteText = pickupNote.value.trim();
+
+      let message = `已建立點餐清單：共 ${totalCount} 件商品，小計 ${formatPrice(subtotal)}`;
+      if (discount > 0 && appliedCoupon) {
+        message += `，優惠券 ${appliedCoupon} 折抵 -${formatPrice(discount)}`;
+      }
+      message += `，應付合計 ${formatPrice(finalTotal)}。`;
+      if (noteText) {
+        message += ` 備註：${noteText}`;
+      }
+
+      checkoutAlert.textContent = message;
+      checkoutAlert.classList.remove('d-none');
+
+      cart.clear();
+      appliedCoupon = null;
+      couponInput.value = '';
+      pickupNote.value = '';
+      saveState();
+      renderCart();
+    });
+
+    loadState();
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>

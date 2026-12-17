@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>饒河街觀光夜市｜美食導覽</title>
+  <meta name="description" content="饒河街觀光夜市位於臺北市松山區，全長約 600 公尺，精選胡椒餅、藥燉排骨、油飯麵線、冰火湯圓、燙魷魚與炸臭豆腐等熱門攤位。" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-F3w7mX95PdgyTmZZMECAngseQB83DfGTowi0iMjiWaeVhAn4FJkqJByhZMI3AhiU" crossorigin="anonymous" />
+  <style>
+    body {
+      background-color: #fafafa;
+      color: #212529;
+    }
+    .hero-banner {
+      background: linear-gradient(135deg, rgba(22, 24, 34, 0.88), rgba(43, 29, 46, 0.82));
+      color: #fff;
+      border-radius: 0.75rem;
+    }
+    .stall-img {
+      width: 100%;
+      max-height: 320px;
+      object-fit: cover;
+      border-radius: 0.5rem;
+    }
+    .carousel-item img {
+      max-height: 420px;
+      object-fit: cover;
+    }
+    .footer-16371 {
+      padding: 3rem 0;
+      text-align: center;
+      border-radius: 0.75rem 0.75rem 0 0;
+    }
+    .footer-16371 .nav-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      list-style: none;
+      padding: 0;
+      margin: 1rem 0;
+    }
+    .footer-16371 .nav-links a {
+      color: #212529;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .social ul {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      list-style: none;
+      padding: 0;
+      margin: 0.75rem auto 1rem auto;
+    }
+    .social svg.cl-icon {
+      width: 26px;
+      height: 26px;
+      display: block;
+      fill: currentColor;
+    }
+    .social a {
+      color: #212529;
+    }
+  </style>
+</head>
+<body>
+  <header class="container pt-3">
+    <nav class="navbar navbar-expand-lg navbar-light bg-info rounded px-3">
+      <div class="container-fluid">
+        <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="index.html">
+          <img src="banner.jpg" alt="夜市橫幅標誌" width="40" height="40" class="rounded-circle object-fit-cover" />
+          <span>饒河夜市</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarScroll" aria-controls="navbarScroll" aria-expanded="false" aria-label="切換導覽選單">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarScroll">
+          <ul class="navbar-nav me-auto my-2 my-lg-0">
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle active" href="#" id="navbarScrollingDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                熱門攤位
+              </a>
+              <ul class="dropdown-menu" aria-labelledby="navbarScrollingDropdown">
+                <li><a class="dropdown-item" href="#stall-pepper">福州世祖胡椒餅</a></li>
+                <li><a class="dropdown-item" href="#stall-porkribs">陳董藥燉排骨</a></li>
+                <li><a class="dropdown-item" href="#stall-oilrice">東發號 油飯・麵線</a></li>
+                <li><a class="dropdown-item" href="#stall-tangyuan">御品元冰火湯圓</a></li>
+                <li><a class="dropdown-item" href="#stall-squid">加賀魷魚大王</a></li>
+                <li><a class="dropdown-item" href="#stall-tofu">下港名彭臭豆腐</a></li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="shop.html">商品</a>
+            </li>
+          </ul>
+          <form class="d-flex" id="searchForm" role="search">
+            <input id="searchInput" class="form-control me-2" type="search" placeholder="搜尋攤位或關鍵字..." aria-label="搜尋攤位" />
+            <button class="btn btn-dark" type="submit">搜尋</button>
+          </form>
+        </div>
+      </div>
+    </nav>
+
+    <section class="hero-banner p-4 p-md-5 mt-3">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <span class="badge bg-warning text-dark mb-2">臺北市松山區・全長約 600 公尺</span>
+          <h1 class="display-6 fw-bold">饒河街觀光夜市美食指南</h1>
+          <p class="lead mb-3">
+            位於慈祐宮旁、動線清楚的直線型觀光夜市，集結傳統小吃、甜品飲品與多家必比登推薦名店，晚間燈火通明、相當熱鬧。
+          </p>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="#stall-list" class="btn btn-warning fw-semibold">查看必吃攤位</a>
+            <a href="#map-section" class="btn btn-outline-light">查看地圖位置</a>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div id="carouselExampleControls" class="carousel slide rounded overflow-hidden shadow" data-bs-ride="carousel">
+            <div class="carousel-inner">
+              <div class="carousel-item active">
+                <img src="1980/25.jpg" class="d-block w-100" alt="夜市街景 1" />
+              </div>
+              <div class="carousel-item">
+                <img src="1980/27.jpg" class="d-block w-100" alt="夜市街景 2" />
+              </div>
+              <div class="carousel-item">
+                <img src="1980/23.jpg" class="d-block w-100" alt="夜市街景 3" />
+              </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="prev">
+              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">上一張</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="next">
+              <span class="carousel-control-next-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">下一張</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <main class="container my-5" id="stall-list">
+    <div id="map-section" class="row g-4 align-items-center mb-5 pb-4 border-bottom">
+      <div class="col-md-6">
+        <h2 class="h4 fw-bold mb-3">快速導覽與夜市資訊</h2>
+        <p class="text-muted">
+          到台北旅遊或逛街時，建議從夜市入口一路逛到底，先吃鹹食再以冰品或湯圓收尾。
+        </p>
+        <ul class="list-group list-group-flush mb-3">
+          <li class="list-group-item bg-transparent px-0"><a href="#stall-pepper">福州世祖胡椒餅</a> — 入口排隊名店</li>
+          <li class="list-group-item bg-transparent px-0"><a href="#stall-porkribs">陳董藥燉排骨</a> — 溫潤中藥湯頭</li>
+          <li class="list-group-item bg-transparent px-0"><a href="#stall-oilrice">東發號 油飯・麵線</a> — 百年古早味</li>
+          <li class="list-group-item bg-transparent px-0"><a href="#stall-tangyuan">御品元冰火湯圓</a> — 桂花蜜與酒釀冰品</li>
+          <li class="list-group-item bg-transparent px-0"><a href="#stall-squid">加賀魷魚大王</a> — 特製沙茶燙魷魚</li>
+          <li class="list-group-item bg-transparent px-0"><a href="#stall-tofu">下港名彭臭豆腐</a> — 外酥內嫩配泡菜</li>
+        </ul>
+      </div>
+      <div class="col-md-6">
+        <div class="ratio ratio-4x3 rounded overflow-hidden shadow-sm">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3614.5044691022017!2d121.5774891!3d25.0508854!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3442ab9c0db4a583%3A0x3da21183815df6f6!2z6aWS5rKz6KGX6KeA5YWJ5aSc5biC!5e0!3m2!1szh-TW!2stw!4v1790821878299!5m2!1szh-TW!2stw"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            title="饒河街觀光夜市地圖"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <div id="stallItems">
+      <article id="stall-pepper" class="row align-items-center g-4 mb-5 stall-card" data-keywords="胡椒餅 福州世祖 青蔥 豬肉 碳爐">
+        <div class="col-md-6">
+          <h2 class="h3 fw-bold">福州世祖胡椒餅</h2>
+          <p class="text-muted">位於慈祐宮旁的夜市入口，是人氣極高的排隊地標，曾獲美食評鑑推薦。</p>
+          <h3 class="h6 fw-bold">現包現烤</h3>
+          <p>師傅在傳統碳爐窯壁中現烤胡椒餅，餅皮酥脆帶有焦香。</p>
+          <h3 class="h6 fw-bold">飽滿內餡</h3>
+          <p class="mb-0">包入大量新鮮青蔥及肥瘦相間的豬肉塊，一口咬下香氣四溢、肉汁濃郁。</p>
+        </div>
+        <div class="col-md-6">
+          <img src="%E8%83%A1%E6%A4%92%E9%A4%85.png" alt="福州世祖胡椒餅" class="stall-img shadow-sm" />
+        </div>
+      </article>
+
+      <article id="stall-porkribs" class="row align-items-center flex-md-row-reverse g-4 mb-5 stall-card" data-keywords="藥燉排骨 陳董 中藥 豆瓣醬">
+        <div class="col-md-6">
+          <h2 class="h3 fw-bold">陳董藥燉排骨</h2>
+          <p class="text-muted">夜市中老字號的進補名店，多次獲得米其林推介。</p>
+          <h3 class="h6 fw-bold">溫潤湯頭</h3>
+          <p>以十幾種中藥材長時間慢火熬煮，湯色清澈並帶有甘甜滋味。</p>
+          <h3 class="h6 fw-bold">軟嫩排骨</h3>
+          <p class="mb-0">排骨份量實在且燉煮軟爛易骨肉分離，搭配特製豆瓣醬風味更佳。</p>
+        </div>
+        <div class="col-md-6">
+          <img src="picteres/%E8%97%A5%E7%87%89%E6%8E%92%E9%AA%A8.jpg" alt="陳董藥燉排骨" class="stall-img shadow-sm" />
+        </div>
+      </article>
+
+      <article id="stall-oilrice" class="row align-items-center g-4 mb-5 stall-card" data-keywords="東發號 油飯 麵線 米其林 麻油">
+        <div class="col-md-6">
+          <h2 class="h3 fw-bold">東發號 油飯・麵線</h2>
+          <p class="text-muted">獲得米其林餐盤推薦的百年老店，品項單純卻展現扎實古早味。</p>
+          <h3 class="h6 fw-bold">招牌麵線</h3>
+          <p>主打不勾芡的清爽湯頭，口感滑順不糊口。</p>
+          <h3 class="h6 fw-bold">樸實油飯</h3>
+          <p class="mb-0">帶有淡淡麻油清香，米粒口感粒粒分明。</p>
+        </div>
+        <div class="col-md-6">
+          <img src="%E6%B2%B9%E9%A3%AF.jpg" alt="東發號油飯與麵線" class="stall-img shadow-sm" />
+        </div>
+      </article>
+
+      <article id="stall-tangyuan" class="row align-items-center flex-md-row-reverse g-4 mb-5 stall-card" data-keywords="御品元 冰火湯圓 芝麻 花生 桂花蜜 酒釀">
+        <div class="col-md-6">
+          <h2 class="h3 fw-bold">御品元冰火湯圓</h2>
+          <p class="text-muted">將高人氣創意冰品帶入饒河夜市，帶來冰火交融的口感體驗。</p>
+          <h3 class="h6 fw-bold">冰火口感</h3>
+          <p>將熱騰騰現煮的手工芝麻或花生湯圓鋪在細緻剉冰上。</p>
+          <h3 class="h6 fw-bold">清香層次</h3>
+          <p class="mb-0">淋上清甜桂花蜜與酒釀，層次豐富且不甜膩。</p>
+        </div>
+        <div class="col-md-6">
+          <img src="%E5%86%B0.jpg" alt="御品元冰火湯圓" class="stall-img shadow-sm" />
+        </div>
+      </article>
+
+      <article id="stall-squid" class="row align-items-center g-4 mb-5 stall-card" data-keywords="加賀 魷魚大王 燙魷魚 沙茶">
+        <div class="col-md-6">
+          <h2 class="h3 fw-bold">加賀魷魚大王</h2>
+          <p class="text-muted">開業多年的在地老字號燙魷魚專賣攤位。</p>
+          <h3 class="h6 fw-bold">特製沙茶</h3>
+          <p class="mb-0">燙好的魷魚口感爽脆，拌入濃郁夠味的特製沙茶醬與配料，香氣十足。</p>
+        </div>
+        <div class="col-md-6">
+          <img src="picteres/%E9%AD%B7%E9%AD%9A.jpg" alt="加賀魷魚大王" class="stall-img shadow-sm" />
+        </div>
+      </article>
+
+      <article id="stall-tofu" class="row align-items-center flex-md-row-reverse g-4 mb-5 stall-card" data-keywords="下港名彭 臭豆腐 泡菜 蒜泥">
+        <div class="col-md-6">
+          <h2 class="h3 fw-bold">下港名彭臭豆腐</h2>
+          <p class="text-muted">人氣很高的炸臭豆腐專賣店，設有專屬內用座位區。</p>
+          <h3 class="h6 fw-bold">外酥內嫩</h3>
+          <p class="mb-0">臭豆腐炸至金黃酥脆，灌入蒜泥醬油膏並搭配酸甜台式泡菜相當解膩。</p>
+        </div>
+        <div class="col-md-6">
+          <img src="%E8%87%AD%E8%B1%86%E8%85%90.jpg" alt="下港名彭臭豆腐" class="stall-img shadow-sm" />
+        </div>
+      </article>
+    </div>
+
+    <p id="noResultMsg" class="alert alert-secondary text-center d-none">找不到符合的攤位，試試其他關鍵字吧。</p>
+  </main>
+
+  <footer class="container px-0">
+    <div class="footer-16371 bg-warning">
+      <div class="fw-bold fs-4 mb-2">饒河夜市</div>
+      <ul class="nav-links">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="shop.html">商品</a></li>
+      </ul>
+      <div class="social">
+        <h3 class="h6 fw-bold">Stay in touch</h3>
+        <ul>
+          <li><a href="#" aria-label="Instagram"><svg class="cl-icon" viewBox="0 0 878 1024" aria-hidden="true"><g transform="translate(0,960) scale(1,-1)"><path d="M585 439Q585 499 542.0 542.0Q499 585 439 585Q378 585 335.5 542.0Q293 499 293 439Q293 378 335.5 335.5Q378 293 439 293Q499 293 542.0 335.5Q585 378 585 439ZM664 439Q664 392 646 351Q629 310 598.5 279.5Q568 249 527 231Q486 214 439 214Q392 214 351 231Q310 249 279.5 279.5Q249 310 231 351Q214 392 214 439Q214 486 231 527Q249 568 279.5 598.5Q310 629 351 646Q392 664 439 664Q486 664 527 646Q568 629 598.5 598.5Q629 568 646 527Q664 486 664 439ZM726 673Q726 651 710.5 636.0Q695 621 673 621Q651 621 636.0 636.0Q621 651 621 673Q621 695 636.0 710.5Q651 726 673 726Q695 726 710.5 710.5Q726 695 726 673ZM439 799Q415 799 380 799Q344 800 307.0 798.5Q270 797 236 794Q202 790 180 781Q165 775 153.0 767.5Q141 760 130 748Q118 736 110.5 724.5Q103 713 97 698Q88 676 84 642Q80 608 79.0 571.0Q78 534 78 498Q79 463 79 439Q79 415 78 380Q78 344 79.0 307.0Q80 270 84 236Q88 202 97 180Q103 165 110.5 153.0Q118 141 130 130Q141 118 153.0 110.5Q165 103 180 97Q202 88 236 84Q270 80 307.0 79.0Q344 78 380 78Q415 79 439 79Q463 79 498 78Q534 78 571.0 79.0Q608 80 642 84Q676 88 698 97Q713 103 724.5 110.5Q736 118 748 130Q760 141 767.5 153.0Q775 165 781 180Q790 202 794 236Q797 270 798.5 307.0Q800 344 799 380Q799 415 799 439Q799 463 799 498Q800 534 798.5 571.0Q797 608 794 642Q790 676 781 698Q775 713 767.5 724.5Q760 736 748 748Q736 760 724.5 767.5Q713 775 698 781Q676 790 642 794Q608 797 571.0 798.5Q534 800 498 799Q463 799 439 799ZM878 439Q878 393 877.5 348.0Q877 303 875 258Q872 205 857.5 158.5Q843 112 804 74Q765 35 719.0 20.0Q673 5 620 3Q575 0 529.5 0.0Q484 0 439 0Q393 0 348.0 0.0Q303 0 258 3Q205 5 158.5 20.0Q112 35 74 74Q35 112 20.0 158.5Q5 205 3 258Q0 303 0.0 348.0Q0 393 0 439Q0 484 0.0 529.5Q0 575 3 620Q5 673 20.0 719.0Q35 765 74 804Q112 843 158.5 857.5Q205 872 258 875Q303 877 348.0 877.5Q393 878 439 878Q484 878 529.5 877.5Q575 877 620 875Q673 872 719.0 857.5Q765 843 804 804Q843 765 857.5 719.0Q872 673 875 620Q877 575 877.5 529.5Q878 484 878 439Z"/></g></svg></a></li>
+          <li><a href="#" aria-label="Facebook"><svg class="cl-icon" viewBox="0 0 602 1024" aria-hidden="true"><g transform="translate(0,960) scale(1,-1)"><path d="M548 944V793H458Q406 793 390.5 770.0Q375 747 375 711V603H542L520 434H375V0H200V434H54V603H200V727Q200 782 216 823Q232 865 260.5 893.5Q289 922 329 936Q369 951 418 951Q464 951 500.0 948.5Q536 946 548 944Z"/></g></svg></a></li>
+          <li><a href="#" aria-label="Twitter"><svg class="cl-icon" viewBox="0 0 951 1024" aria-hidden="true"><g transform="translate(0,960) scale(1,-1)"><path d="M926 718Q907 690 883.5 666.0Q860 642 833 622Q834 616 834.0 610.0Q834 604 834 598Q834 507 799 413Q765 320 698.5 244.5Q632 169 534 121Q436 73 309 73Q230 73 158.0 95.0Q86 117 25 156Q36 155 47.0 154.5Q58 154 70 154Q134 154 192.5 174.5Q251 195 299 233Q238 234 191.0 270.0Q144 306 126 361Q135 359 143.5 358.5Q152 358 161 358Q174 358 186.0 359.5Q198 361 210 364Q146 377 104.0 427.5Q62 478 62 545V547Q80 537 101.0 531.0Q122 525 145 524Q108 549 85.5 589.5Q63 630 63 678Q63 703 69.5 726.5Q76 750 88 771Q122 729 164 695Q206 660 254.5 635.0Q303 610 357 596Q411 581 469 578Q466 588 465.0 598.5Q464 609 464 620Q464 696 518.0 750.5Q572 805 649 805Q688 805 723.0 789.0Q758 773 783 746Q815 752 844.5 763.5Q874 775 901 791Q890 759 869.0 732.5Q848 706 819 689Q847 692 874.0 699.5Q901 707 926 718Z"/></g></svg></a></li>
+          <li><a href="#" aria-label="Pinterest"><svg class="cl-icon" viewBox="0 0 878 1024" aria-hidden="true"><g transform="translate(0,960) scale(1,-1)"><path d="M878 439Q878 348 843 268Q809 188 749.5 128.5Q690 69 610 35Q530 0 439 0Q406 0 375.0 4.5Q344 9 314 18Q327 38 339.5 62.5Q352 87 359 112Q359 112 364.5 134.5Q370 157 390 233Q401 211 431.0 194.5Q461 178 497 178Q549 178 593 200Q637 223 668.0 263.5Q699 304 717 359Q734 414 734 479Q734 527 714 573Q694 618 657.5 653.0Q621 688 570 709Q518 730 455 730Q377 730 319 705Q260 680 221.0 640.0Q182 600 162 551Q142 503 142 456Q142 399 164.0 353.0Q186 307 232 288Q239 285 245.5 288.0Q252 291 254 299Q255 305 258.0 316.5Q261 328 263 334Q265 343 264.0 347.5Q263 352 257 359Q243 375 235.0 395.5Q227 416 227 445Q227 487 242 525Q257 563 285.5 592.0Q314 621 354 638Q393 655 443 655Q532 655 579.0 607.0Q626 559 626 487Q626 392 587.5 323.0Q549 254 487 254Q453 254 431.5 278.5Q410 303 418 338Q428 380 442.5 422.0Q457 464 457 494Q457 521 442.0 540.5Q427 560 397 560Q362 560 337.5 527.5Q313 495 313 446Q313 446 314.5 422.0Q316 398 327 377Q291 224 280.5 181.0Q270 138 270 138Q264 113 263.0 86.5Q262 60 263 37Q205 62 156 103Q108 144 73.5 196.0Q39 248 19 310Q0 371 0 439Q0 530 34 610Q69 690 128.5 749.5Q188 809 268 843Q348 878 439 878Q530 878 610 843Q690 809 749.5 749.5Q809 690 843 610Q878 530 878 439Z"/></g></svg></a></li>
+          <li><a href="#" aria-label="Dribbble"><svg class="cl-icon" viewBox="0 0 878 1024" aria-hidden="true"><g transform="translate(0,960) scale(1,-1)"><path d="M585 94Q583 106 578 133Q572 160 562.5 197.0Q553 234 539 281Q525 327 505 378Q505 378 504.0 378.0Q503 378 503 378Q503 378 467 363Q431 349 382.5 319.5Q334 290 285 246Q236 202 209 143Q206 146 203.0 148.0Q200 150 200 150Q249 110 310.0 87.0Q371 64 439 64Q478 64 514.5 72.0Q551 80 585 94ZM479 441Q473 456 465.0 472.0Q457 488 449 504Q377 482 308 471Q240 460 186.5 455.5Q133 451 100 451Q67 451 65 451Q64 448 64.0 445.0Q64 442 64 439Q64 367 89.5 302.5Q115 238 160 189Q198 257 251 304Q303 351 350.5 380.5Q398 410 431 423Q465 436 465 436Q468 437 472.0 438.0Q476 439 479 441ZM418 562Q369 648 326.0 710.5Q283 773 279 778Q240 759 206 732Q172 706 145.5 672.0Q119 638 100 599Q81 560 72 516Q76 516 105 516Q134 517 181.0 521.0Q228 525 290 535Q351 544 418 562ZM809 379Q803 381 734.5 395.5Q666 410 575 396Q612 294 629.0 219.5Q646 145 649 128Q712 170 754.0 235.5Q796 301 809 379ZM349 803Q349 803 348.5 803.0Q348 803 348 802Q348 802 348.5 802.5Q349 803 349 803ZM686 720Q637 764 573.5 789.0Q510 814 439 814Q416 814 394.0 811.0Q372 808 350 803Q355 797 399.0 735.0Q443 673 491 585Q597 624 641.0 671.5Q685 719 686 720ZM814 443Q813 509 790.5 569.0Q768 629 729 677Q728 676 679.0 625.0Q630 574 519 529Q526 515 532.5 501.5Q539 488 545 474Q547 470 548.5 465.0Q550 460 553 455Q601 461 647 460Q693 459 729.5 455.5Q766 452 789 447Q812 443 814 443ZM878 439Q878 348 843 268Q809 188 749.5 128.5Q690 69 610 35Q530 0 439 0Q348 0 268 35Q188 69 128.5 128.5Q69 188 34 268Q0 348 0 439Q0 530 34 610Q69 690 128.5 749.5Q188 809 268 843Q348 878 439 878Q530 878 610 843Q690 809 749.5 749.5Q809 690 843 610Q878 530 878 439Z"/></g></svg></a></li>
+        </ul>
+      </div>
+      <div class="copyright">
+        <p class="mb-0"><small>&copy; 2026 A115510331 鍾佑陞. All Rights Reserved.</small></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-/bQdsTh/da6pkI1MST/rWKFNjaCP5gBSY4sEBT38Q/9RBh9AH40zEOg7Hlq2THRZ" crossorigin="anonymous"></script>
+  <script>
+    const searchForm = document.getElementById('searchForm');
+    const searchInput = document.getElementById('searchInput');
+    const cards = document.querySelectorAll('.stall-card');
+    const noResultMsg = document.getElementById('noResultMsg');
+
+    function filterStalls() {
+      const q = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const text = (card.textContent + ' ' + (card.dataset.keywords || '')).toLowerCase();
+        const match = !q || text.includes(q);
+        card.classList.toggle('d-none', !match);
+        if (match) visibleCount++;
+      });
+
+      noResultMsg.classList.toggle('d-none', visibleCount > 0);
+    }
+
+    searchForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      filterStalls();
+    });
+    searchInput.addEventListener('input', filterStalls);
+  </script>
+</body>
+</html>
